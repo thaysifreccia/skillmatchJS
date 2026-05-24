@@ -1,43 +1,24 @@
 // Criação do candidato
 
-const perfilCandidato = [{
+const perfilCandidato = {
     nome: "Thaysi Freccia",
     idade: 33,
     cidade: "Florianópolis",
     email: "frecciathayse@gmail.com",
     area: "Front-End Jr",
     habilidades: ["Html", "CSS", "JavaScript", "Git", "GitHub", "Comunicação", "Trabalho em equipe", "Inglês"],
-    habilidadesJs: ["Funções", "arrays", "objetos", "classes", "operadores", "condicionais", "loops"],
     experienciaMeses: 3,
     modalidadeDesejada: "Remoto"
 
-},
-{
-    nome: "Ana Carolina",
-    idade: 29,
-    cidade: "Florianópolis",
-    email: "anacarolina@gmail.com",
-    area: "Front-End Jr",
-    habilidades: ["Html", "JavaScript", "Comunicação", "Trabalho em equipe"],
-    habilidadesJs: ["Funções", "objetos", "operadores", "condicionais", "loops"],
-    experienciaMeses: 4,
-    modalidadeDesejada: "remoto",
-
 }
-]
-
-
-console.log('Candidatos:', perfilCandidato)
-
 
 // Criação das Vagas
 
 const vagas = [{
     id: 1,
-    empresa: "SCTECH",
+    empresa: "SCTEC",
     cargo: "Estagio Front-End",
     requisitos: ["JavaScript", "GitHub", "Kanban"],
-    requisitosJs: ["Funções", "arrays", "objetos"],
     salario: 2000,
     modalidade: "Remoto",
     experienciaMeses: 0,
@@ -47,7 +28,6 @@ const vagas = [{
     empresa: "CodeLab",
     cargo: "Desenvolvedor Front-End Jr",
     requisitos: ["JavaScript", "HTML", "Git"],
-    requisitosJs: ["classes", "operadores", "loops"],
     salario: 3500,
     modalidade: "Híbrido",
     experienciaMeses: 12,
@@ -57,11 +37,108 @@ const vagas = [{
     empresa: "WebSolutions",
     cargo: "Programador JavaScript Jr",
     requisitos: ["JavaScript", "CSS", "Inglês"],
-    requisitosJs: ["condicionais", "classes", "herança"],
     salario: 5000,
     modalidade: "Presencial",
     experienciaMeses: 6,
 }
 ]
 
-console.log('Vagas:', vagas)
+// função compatibilidade
+
+
+//compatibilidade: requisitos satisfeitos / total req x 100
+// classificar a compatibilidade 
+// listar as habilidades faltantes
+
+// encontrar a vaga com maior compatibilidade
+// recomendação de estudos
+
+function calcularHabilidadesEncontradas(candidato, vaga) {
+    const habilidades = candidato.habilidades.filter((item) => {
+        return vaga.requisitos.includes(item)
+    })
+    return habilidades
+}
+
+function calcularCompatibilidade(candidato, vaga) {
+    const requisitosCompativeis = candidato.habilidades.filter((item) => {
+        return vaga.requisitos.includes(item)
+    })
+
+    const compatibilidade = (requisitosCompativeis.length / vaga.requisitos.length) * 100
+
+    return compatibilidade
+}
+
+function calcularClassificacao(compatibilidade) {
+    if (compatibilidade >= 80) {
+        return "Alta compatibilidade"
+    }
+    else if (compatibilidade > 50 && compatibilidade < 79)
+        return "Média compatibilidade"
+    else {
+        return "Baixa compatibilidade"
+    }
+}
+
+function calcularHabilidadesFaltantes(candidato, vaga) {
+    const faltantes = vaga.requisitos.filter((item) => {
+        return !candidato.habilidades.includes(item)
+    })
+    return faltantes
+}
+
+function listaResultadoVaga(vaga, compatibilidade, habilidadesEncontrada, habilidadesFaltantes, classificacao) {
+    console.log(`Empresa: ${vaga.empresa}`)
+    console.log(`Cargo: ${vaga.cargo}`)
+    console.log(`Compatibilidate: ${compatibilidade}`)
+    console.log(`Habilidades Encontradas: ${habilidadesEncontrada}`)
+    console.log(`Habilidades Faltantes: ${habilidadesFaltantes}`)
+    console.log(`Classificação: ${classificacao}`)
+    console.log(" -------------------------- ")
+}
+
+function listaCandidato(candidato) {
+    console.log("Informações do candidato:")
+    console.log(`Candidato: ${candidato.nome}`)
+    console.log(`Idade: ${candidato.idade}`)
+    console.log(`Cidade: ${candidato.cidade}`)
+    console.log(`Email: ${candidato.email}`)
+    console.log(`Area: ${candidato.area}`)
+    console.log(`Habilidades: ${candidato.habilidades}`)
+    console.log(`Meses de experiência: ${candidato.experienciaMeses}`)
+    console.log(`Modalidade desejada: ${candidato.modalidadeDesejada}`)
+    console.log(" -------------------------- ")
+}
+
+function encontrarMelhorVaga(resultados) {
+    const melhorResultado = resultados.reduce((melhor, atual) => {
+        if (atual.resultado.compatibilidade > melhor.resultado.compatibilidade) {
+            return atual
+        } else {
+            return melhor
+        }
+    }, resultados[0])
+    
+    console.log(`Melhor vaga encontrada: ${melhorResultado.vaga.empresa}`)
+}
+
+
+
+function fazerRecomendacaoDeEstudos(resultados) {
+    let listaRecomendacoes = []
+    for (const resultado of resultados){
+        for (const habilidade of resultado.resultado.habilidadesFaltantes){
+            if (!listaRecomendacoes.includes(habilidade)) {
+                listaRecomendacoes.push(habilidade)
+            }
+        }
+    }
+
+    if (listaRecomendacoes.length === 0) {
+        console.log("Recomendação de estudos: O candidato atende todos os requisitos!")
+    } else {
+        console.log(`Recomendação de estudos: : ${listaRecomendacoes.join(", ")}`)
+    }
+}
+
