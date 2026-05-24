@@ -45,7 +45,6 @@ const vagas = [{
 
 // função compatibilidade
 
-
 //compatibilidade: requisitos satisfeitos / total req x 100
 // classificar a compatibilidade 
 // listar as habilidades faltantes
@@ -142,3 +141,36 @@ function fazerRecomendacaoDeEstudos(resultados) {
     }
 }
 
+
+
+// Execução
+
+listaCandidato(perfilCandidato)
+
+
+console.log("\nAnalise das vagas:\n\n")
+let resultados = vagas.map((vaga) => {
+
+    let compat = calcularCompatibilidade(perfilCandidato, vaga)
+    let clasCompat = calcularClassificacao(compat)
+    let habEncontradas = calcularHabilidadesEncontradas(perfilCandidato, vaga)
+    let habFaltantes = calcularHabilidadesFaltantes(perfilCandidato, vaga)
+    
+    listaResultadoVaga(vaga, compat, habEncontradas, habFaltantes, clasCompat)
+
+    let resultado = {
+        compatibilidade: compat,
+        classificacao: clasCompat,
+        habilidadesEncontradas: habEncontradas,
+        habilidadesFaltantes: habFaltantes
+    }
+
+    return {
+        vaga,
+        resultado
+    }
+})
+
+encontrarMelhorVaga(resultados)
+
+fazerRecomendacaoDeEstudos(resultados)
