@@ -1,4 +1,4 @@
-// Criação do candidato
+// Criação do candidato utlizando objeto
 
 const perfilCandidato = {
     nome: "Thaysi Freccia",
@@ -70,7 +70,7 @@ class VagaFrontEnd extends Vaga {
 // Array com as vagas a serem analisadas
 const vagas = [
     new VagaFrontEnd(1, "SCTEC", "Estagio Front-End", ["JavaScript", "GitHub", "Kanban"], 2000, "Remoto", 0, "Junior"),
-    new VagaFrontEnd(2, "CodeLab", "Desenvolvedor Front-End", ["JavaScript", "HTML", "Git"], 3500, "Híbrdo", 12, "Pleno"),
+    new VagaFrontEnd(2, "CodeLab", "Desenvolvedor Front-End", ["JavaScript", "HTML", "Git"], 3500, "Híbrido", 12, "Pleno"),
     new VagaFrontEnd(3, "WebSolutions", "Programador JavaScript Jr", ["JavaScript", "CSS", "Inglês"], 5000, "Presencial", 6, "Junior")
 ]
 
@@ -100,14 +100,14 @@ function calcularClassificacao(compatibilidade) {
     if (compatibilidade >= 80) {
         return "Alta compatibilidade"
     }
-    else if (compatibilidade > 50 && compatibilidade < 79)
+    else if (compatibilidade >= 50 && compatibilidade <= 79)
         return "Média compatibilidade"
     else {
         return "Baixa compatibilidade"
     }
 }
 
-// Retorna array com os requisitos da vaga que não estão incluídos nas habilidades do candidato
+// Retornar array com os requisitos da vaga que não estão incluídos nas habilidades do candidato
 function calcularHabilidadesFaltantes(candidato, vaga) {
     const faltantes = vaga.requisitos.filter((item) => {
         return !candidato.habilidades.includes(item)
@@ -115,17 +115,17 @@ function calcularHabilidadesFaltantes(candidato, vaga) {
     return faltantes
 }
 
-// Lista resultados no console
+// Listar resultados no console
 function listaResultado(vaga, compatibilidade, habilidadesEncontrada, habilidadesFaltantes, classificacao) {
     vaga.exibeInfo()
-    console.log(`Compatibilidate: ${compatibilidade}`)
+    console.log(`Compatibilidade: ${compatibilidade}`)
     console.log(`Habilidades Encontradas: ${habilidadesEncontrada.join(", ")}`)
     console.log(`Habilidades Faltantes: ${habilidadesFaltantes.join(", ")}`)
     console.log(`Classificação: ${classificacao}`)
     console.log(" -------------------------- ")
 }
 
-// Lista a melhor vaga encontrada no console com base nos resultados
+// Listar a melhor vaga encontrada no console com base nos resultados
 function encontrarMelhorVaga(resultados) {
     const melhorResultado = resultados.reduce((melhor, atual) => {
         if (atual.compatibilidade > melhor.compatibilidade) {
@@ -139,7 +139,7 @@ function encontrarMelhorVaga(resultados) {
 }
 
 
-// Lista recomendações de estudo no console com base nos resultados
+// Listar recomendações de estudo no console com base nos resultados
 function fazerRecomendacaoDeEstudos(resultados) {
     let listaRecomendacoes = []
     for (const resultado of resultados) {
