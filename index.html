@@ -5,26 +5,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="./assets/styles/style.css">
 </head>
 
 <body>
     <header>
-        cabeçalho
-    </header>
-    <main>
-        <section>
-            formulário
-        </section>
+        <h1>De Match com Vagas DEVs em Santa Catarina</h1>
+        <p>
+            Cadastre suas informações, escolha suas habilidades e descubra quais vagas têm mais compatibilidade com
+            você.
+        </p>
+        <main>
 
-        <section>
-            resultados
-        </section>
-    </main>
+            <section>
+                <h2>Cadastro do candidato</h2>
+                <form action="">
 
-    <footer>
-        rodape
-    </footer>
+                    <label for="nome">Nome: </label>
+                    <input type="text" id="nome" name="nome" required> </br>
 
+                    <label for="dataNascimento">Data de Nascimento: </label>
+                    <input type="date" id="dataNascimento" name="dataNascimento" required> </br>
+
+                    <label for="cidade">Cidade: </label>
+                    <input list="cidades-sc" id="cidade" name="cidade" placeholder="Digite ou selecione">
+
+                    <datalist id="cidades-sc">
+                        <option value="Florianópolis">
+                        <option value="Joinville">
+                        <option value="Blumenau">
+                        <option value="Chapecó">
+                        <option value="Criciúma">
+                        <option value="Itajaí">
+                        <option value="Jaraguá do Sul">
+                        <option value="Palhoça">
+                        <option value="São José">
+                    </datalist> </br>
+
+                    <label for="email">E-mail: </label>
+                    <input type="email" id="email" name="email" required> </br>
+
+                    <label for="telefone">Telefone: </label>
+                    <input type="tel" id="telefone" name="telefone" required> </br>
+
+                    <label for="area">Área: </label>
+                    <input type="checkbox" id="frontend" name="area" value="Front-End">
+                    <label for="frontend">Front-End</label>
+
+                    <input type="checkbox" id="backend" name="area" value="Back-End">
+                    <label for="backend">Back-End</label>
+
+                    <input type="checkbox" id="fullstack" name="area" value="Full-Stack">
+                    <label for="fullstack">Full-Stack</label>
+                    </br>
+
+                    <label for="experienciaMeses">Tempo de Experiência: </label>
+                    <select name="experienciaMeses" id="experienciaMeses" required>
+                        <option value="">Selecione</option>
+                        <option value="atetresmeses">De 0 a 3 meses</option>
+                        <option value="ateseismeses">De 3 a 6 meses</option>
+                        <option value="atedozemeses">De 6 a 12 meses</option>
+                        <option value="superioradozemeses">Superior a 12 meses</option>
+                    </select>
+
+                    </br>
+
+                    <label for="modalidadeDesejada">Modalidade Desejada: </label>
+                    <select name="modalidadeDesejada" id="modalidadeDesejada">
+                        <option value="">Selecione</option>
+                        <option value="remoto">Remoto</option>
+                        <option value="hibrido">Hibrido</option>
+                        <option value="presencial">Presencial</option>
+                    </select>
+
+                    </br>
+
+                    <label for="nivel">Nivel: </label>
+                    <select name="nivel" id="nivel">
+                        <option value="">Selecione</option>
+                        <option value="junior">Junior</option>
+                        <option value="pleno">Pleno</option>
+                        <option value="senior">Senior</option>
+                    </select>
+
+                    </br>
+
+                    <label for="habilidades">Habilidades: </label>
+                    <input type="checkbox" id="html" name="habilidades" value="HTML">
+                    <label for="html">HTML</label>
+                    <input type="checkbox" id="css" name="habilidades" value="CSS">
+                    <label for="css">CSS</label>
+                    <input type="checkbox" id="javaScript" name="habilidades" value="JavaScript">
+                    <label for="javaScript">JavaScript</label>
+                    <input type="checkbox" id="git" name="habilidades" value="Git">
+                    <label for="git">Git</label>
+                    <input type="checkbox" id="gitHub" name="habilidades" value="GitHub">
+                    <label for="gitHub">GitHub</label>
+                    <input type="checkbox" id="ingles" name="habilidades" value="Inglês">
+                    <label for="ingles">Inglês</label>
+                    <input type="checkbox" id="kanban" name="habilidades" value="Kanban">
+                    <label for="kanban">Kanban</label>
+
+                    </br>
+
+                    <button type="reset">Limpar</button> <button type="submit">Encontrar meu Match</button>
+                </form>
+            </section>
+
+            <section id="resultado">
+
+                <h2>Resultado do Match</h2>
+
+                <article id="melhorMatch">
+                    <!-- Melhor vaga -->
+                </article>
+
+                <div id="listaVagas">
+                    <!-- Cards das vagas -->
+                </div>
+
+                    <article id="recomendacoes">
+                        <!-- Recomendações de estudo -->
+                    </article>
+
+            </section>
+
+        </main>
+
+        <footer>
+
+            <p>Projeto desenvolvido para o curso de Desenvolvedor Front-End. Por Thaysi M.Freccia © 2026</p>
+
+        </footer>
 
         <script src="./assets/scripts/main.js" type="module">
 

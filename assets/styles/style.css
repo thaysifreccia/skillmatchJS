@@ -1,0 +1,120 @@
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #E63946,
+        #FF6B81
+    );
+
+    color:var(--cor-texto);
+
+    header{
+
+    text-align:center;
+
+    padding:40px;
+
+    color:rgb(255, 254, 254);
+
+}
+main{
+
+    display:flex;
+
+    gap:30px;
+
+    padding:40px;
+
+    align-items:flex-start;
+
+}
+form{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+input,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:5px;
+
+    margin-bottom:15px;
+
+    border-radius:10px;
+
+    border:1px solid #DDD;
+
+}
+button{
+
+    background:#E63946;
+
+    color:white;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+}
+button:hover{
+
+    background:#C1121F;
+
+}
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+}
+#melhorMatch{
+
+    border:3px solid #E63946;
+
+}
+.match{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#E63946;
+
+}
+footer{
+
+    background:#222;
+
+    color:rgb(255, 255, 255);
+
+    text-align:center;
+
+    padding:20px;
+
+}
+}
