@@ -1,9 +1,8 @@
 import { Vaga, VagaFrontEnd, calcularClassificacao, calcularCompatibilidade, calcularHabilidadesEncontradas, calcularHabilidadesFaltantes, listaResultado, encontrarMelhorVaga, fazerRecomendacaoDeEstudos } from "./motor.js"
-import { obterPerfilCandidato, configurarFormulario } from "./ui.js"
-import { carregarVagas } from "./dados.js"
+import { obterPerfilCandidato, preencherFormulario, configurarFormulario } from "./ui.js"
+import { carregarVagas, salvarCandidato, carregarCandidato } from "./dados.js"
 
 
-// Execução
 async function executarAnalise(perfil) {
     const dados = await carregarVagas()
 
@@ -56,6 +55,16 @@ function analisarCandidato(perfilCandidato, listaVagas) {
     fazerRecomendacaoDeEstudos(resultados)
 }
 
+// Execução
+
+// Carrega perfil salvo
+const perfilSalvo = carregarCandidato()
+if (perfilSalvo != null) {
+    preencherFormulario(perfilSalvo)
+}
+
+// Configura evento do formulario
 configurarFormulario((perfil) => {
+    salvarCandidato(perfil)
     executarAnalise(perfil)
 })
