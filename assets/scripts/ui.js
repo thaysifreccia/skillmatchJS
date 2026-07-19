@@ -27,6 +27,26 @@ export function obterPerfilCandidato() {
     return perfilCandidato
 }
 
+export function preencherFormulario(perfilCandidato) {
+    document.querySelector("#nome").value = perfilCandidato.nome;
+    document.querySelector("#dataNascimento").value = perfilCandidato.dataNascimento;
+    document.querySelector("#telefone").value = perfilCandidato.telefone;
+    document.querySelector("#cidade").value = perfilCandidato.cidade;
+    document.querySelector("#email").value = perfilCandidato.email;
+
+    document.querySelector("#experienciaMeses").value = perfilCandidato.experienciaMeses;
+    document.querySelector("#modalidadeDesejada").value = perfilCandidato.modalidadeDesejada;
+    document.querySelector("#nivel").value = perfilCandidato.nivel;
+
+
+    document.querySelectorAll('input[name="area"]').forEach((checkbox) => {
+        checkbox.checked = perfilCandidato.area.includes(checkbox.value);
+    });
+
+    document.querySelectorAll('input[name="habilidades"]').forEach((checkbox) => {
+        checkbox.checked = perfilCandidato.habilidades.includes(checkbox.value);
+    });
+}
 
 export function configurarFormulario(callback) {
     const formCadastro = document.querySelector("#formCadastro")
@@ -35,7 +55,7 @@ export function configurarFormulario(callback) {
         evento.preventDefault()
 
         let perfilCandidato
-        
+
         try {
             perfilCandidato = obterPerfilCandidato()
         } catch (erro) {
