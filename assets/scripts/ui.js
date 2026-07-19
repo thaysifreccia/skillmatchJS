@@ -7,9 +7,10 @@ export function obterPerfilCandidato() {
 
     const dadosCadastro = new FormData(formCadastro)
 
-    return {
+    const perfilCandidato = {
         nome: dadosCadastro.get("nome"),
         dataNascimento: dadosCadastro.get("dataNascimento"),
+        telefone: dadosCadastro.get("telefone"),
         cidade: dadosCadastro.get("cidade"),
         email: dadosCadastro.get("email"),
         area: dadosCadastro.getAll("area"),
@@ -18,6 +19,12 @@ export function obterPerfilCandidato() {
         modalidadeDesejada: dadosCadastro.get("modalidadeDesejada"),
         nivel: dadosCadastro.get("nivel")
     }
+
+    if (!perfilCandidato.telefone.match("^[0-9]+$")) {
+        throw new Error("Telefone invalido, deve conter apenas numeros")
+    }
+
+    return perfilCandidato
 }
 
 
@@ -27,7 +34,14 @@ export function configurarFormulario(callback) {
     formCadastro.addEventListener("submit", (evento) => {
         evento.preventDefault()
 
-        const perfilCandidato = obterPerfilCandidato()
+        let perfilCandidato
+        
+        try {
+            perfilCandidato = obterPerfilCandidato()
+        } catch (erro) {
+            alert(erro.message)
+            return
+        }
 
         callback(perfilCandidato)
 
