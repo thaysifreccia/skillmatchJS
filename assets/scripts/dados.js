@@ -10,3 +10,15 @@ export async function carregarVagas() {
 
     return await resp.json()
 }
+
+export function salvarCandidato(perfilCandidato) {
+    const perfilJson = JSON.stringify(perfilCandidato)
+
+    localStorage.setItem("perfilCandidato", perfilJson)
+}
+
+export function carregarCandidato() {
+    const perfilJson = localStorage.getItem("perfilCandidato")
+
+    return JSON.parse(perfilJson)
+}
