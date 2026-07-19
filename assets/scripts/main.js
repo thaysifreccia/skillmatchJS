@@ -1,20 +1,35 @@
 import { Vaga, VagaFrontEnd, calcularClassificacao, calcularCompatibilidade, calcularHabilidadesEncontradas, calcularHabilidadesFaltantes, listaResultado, encontrarMelhorVaga, fazerRecomendacaoDeEstudos } from "./motor.js"
 import { obterPerfilCandidato, configurarFormulario } from "./ui.js"
+import { carregarVagas } from "./dados.js"
 
-// Array com as vagas a serem analisadas
-const vagas = [
-    new VagaFrontEnd(1, "SCTEC", "Estagio Front-End", ["JavaScript", "GitHub", "Kanban"], 2000, "Remoto", 0, "Junior"),
-    new VagaFrontEnd(2, "CodeLab", "Desenvolvedor Front-End", ["JavaScript", "HTML", "Git"], 3500, "Híbrido", 12, "Pleno"),
-    new VagaFrontEnd(3, "WebSolutions", "Programador JavaScript Jr", ["JavaScript", "CSS", "Inglês"], 5000, "Presencial", 6, "Junior")
-]
 
 // Execução
+async function executarAnalise(perfil) {
+    const dados = await carregarVagas()
 
-function analisarCandidato(perfilCandidato) {
+    const vagas = dados.map((item) => {
+        return new VagaFrontEnd(
+            item.id,
+            item.empresa,
+            item.cargo,
+            item.requisitos,
+            item.salario,
+            item.modalidade,
+            item.experienciaMeses,
+            item.nivel
+        )
+    })
+
+    analisarCandidato(perfil, vagas)
+}
+
+
+
+function analisarCandidato(perfilCandidato, listaVagas) {
     console.log("Perfil do Candidato: ", perfilCandidato)
     // Inicia analise das vagas
     console.log("\nAnalise das vagas:\n\n")
-    let resultados = vagas.map((vaga) => {
+    let resultados = listaVagas.map((vaga) => {
         // Calcula resultados da vaga
         let compat = calcularCompatibilidade(perfilCandidato, vaga)
         let clasCompat = calcularClassificacao(compat)
@@ -42,5 +57,5 @@ function analisarCandidato(perfilCandidato) {
 }
 
 configurarFormulario((perfil) => {
-    analisarCandidato(perfil)
+    executarAnalise(perfil)
 })
