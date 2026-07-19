@@ -1,31 +1,5 @@
 import { Vaga, VagaFrontEnd, calcularClassificacao, calcularCompatibilidade, calcularHabilidadesEncontradas, calcularHabilidadesFaltantes, listaResultado, encontrarMelhorVaga, fazerRecomendacaoDeEstudos } from "./motor.js"
-
-// Criação do candidato utlizando objeto
-
-const perfilCandidato = {
-    nome: "Thaysi Freccia",
-    idade: 33,
-    cidade: "Florianópolis",
-    email: "frecciathayse@gmail.com",
-    area: "Front-End Jr",
-    habilidades: ["Html", "CSS", "JavaScript", "Git", "GitHub", "Comunicação", "Trabalho em equipe", "Inglês"],
-    experienciaMeses: 3,
-    modalidadeDesejada: "Remoto",
-
-    // Exibe informações do candidato
-    exibeInfo: function () {
-        console.log("Informações do candidato:")
-        console.log(`Candidato: ${this.nome}`)
-        console.log(`Idade: ${this.idade}`)
-        console.log(`Cidade: ${this.cidade}`)
-        console.log(`Email: ${this.email}`)
-        console.log(`Area: ${this.area}`)
-        console.log(`Habilidades: ${this.habilidades.join(", ")}`)
-        console.log(`Meses de experiência: ${this.experienciaMeses} meses`)
-        console.log(`Modalidade desejada: ${this.modalidadeDesejada}`)
-        console.log(" -------------------------- ")
-    }
-}
+import { obterPerfilCandidato, configurarFormulario } from "./ui.js"
 
 // Array com as vagas a serem analisadas
 const vagas = [
@@ -36,34 +10,37 @@ const vagas = [
 
 // Execução
 
-// Exibe informações do candidato
-perfilCandidato.exibeInfo()
+function analisarCandidato(perfilCandidato) {
+    console.log("Perfil do Candidato: ", perfilCandidato)
+    // Inicia analise das vagas
+    console.log("\nAnalise das vagas:\n\n")
+    let resultados = vagas.map((vaga) => {
+        // Calcula resultados da vaga
+        let compat = calcularCompatibilidade(perfilCandidato, vaga)
+        let clasCompat = calcularClassificacao(compat)
+        let habEncontradas = calcularHabilidadesEncontradas(perfilCandidato, vaga)
+        let habFaltantes = calcularHabilidadesFaltantes(perfilCandidato, vaga)
 
+        // Exibe resultados
+        listaResultado(vaga, compat, habEncontradas, habFaltantes, clasCompat)
 
-// Inicia analise das vagas
-console.log("\nAnalise das vagas:\n\n")
-let resultados = vagas.map((vaga) => {
-    // Calcula resultados da vaga
-    let compat = calcularCompatibilidade(perfilCandidato, vaga)
-    let clasCompat = calcularClassificacao(compat)
-    let habEncontradas = calcularHabilidadesEncontradas(perfilCandidato, vaga)
-    let habFaltantes = calcularHabilidadesFaltantes(perfilCandidato, vaga)
+        // Agrega a vaga e seus resultados em um objeto
+        return {
+            vaga,
+            compatibilidade: compat,
+            classificacao: clasCompat,
+            habilidadesEncontradas: habEncontradas,
+            habilidadesFaltantes: habFaltantes
+        }
+    })
 
-    // Exibe resultados
-    listaResultado(vaga, compat, habEncontradas, habFaltantes, clasCompat)
+    // Encontra melhor vaga
+    encontrarMelhorVaga(resultados)
 
-    // Agrega a vaga e seus resultados em um objeto
-    return {
-        vaga,
-        compatibilidade: compat,
-        classificacao: clasCompat,
-        habilidadesEncontradas: habEncontradas,
-        habilidadesFaltantes: habFaltantes
-    }
+    // Faz recomendação de estudos
+    fazerRecomendacaoDeEstudos(resultados)
+}
+
+configurarFormulario((perfil) => {
+    analisarCandidato(perfil)
 })
-
-// Encontra melhor vaga
-encontrarMelhorVaga(resultados)
-
-// Faz recomendação de estudos
-fazerRecomendacaoDeEstudos(resultados)
