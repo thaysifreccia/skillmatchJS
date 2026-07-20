@@ -15,7 +15,7 @@ export function obterPerfilCandidato() {
         email: dadosCadastro.get("email"),
         area: dadosCadastro.getAll("area"),
         habilidades: dadosCadastro.getAll("habilidades"),
-        experienciaMeses: dadosCadastro.get("experienciaMeses"),
+        experienciaMeses: Number(dadosCadastro.get("experienciaMeses")),
         modalidadeDesejada: dadosCadastro.get("modalidadeDesejada"),
         nivel: dadosCadastro.get("nivel")
     }
@@ -27,6 +27,7 @@ export function obterPerfilCandidato() {
     return perfilCandidato
 }
 
+// Preenche formulario com dados do perfil passado
 export function preencherFormulario(perfilCandidato) {
     document.querySelector("#nome").value = perfilCandidato.nome;
     document.querySelector("#dataNascimento").value = perfilCandidato.dataNascimento;
@@ -48,6 +49,7 @@ export function preencherFormulario(perfilCandidato) {
     });
 }
 
+// Configura o evento do formulário com o callback tratando o perfil de candidato
 export function configurarFormulario(callback) {
     const formCadastro = document.querySelector("#formCadastro")
 
@@ -66,4 +68,79 @@ export function configurarFormulario(callback) {
         callback(perfilCandidato)
 
     })
+}
+
+// Cria card para uma vaga
+export function criarCardVaga(resultado) {
+    const card = document.createElement("article")
+    card.classList.add("card-vaga")
+
+    card.innerHTML = `
+        <h3>${resultado.vaga.empresa}</h3>
+        <p><strong>${resultado.vaga.cargo}</strong></p>
+        <p>💰 Salário: R$ ${resultado.vaga.salario}</p>
+        <p>📍 Modalidade: ${resultado.vaga.modalidade}</p>
+        <p>📊 Compatibilidade: ${resultado.compatibilidade.toFixed(2)}%</p>
+        <p class="classificacao">${resultado.classificacao}!</p>
+    `
+
+    return card
+}
+
+// Mostra a lista de resultados
+export function mostrarResultados(resultados) {
+    const listaMatches = document.querySelector("#listaVagas")
+    resultados.forEach((resultado) => {
+        const card = criarCardVaga(resultado)
+        listaMatches.appendChild(card)
+    });
+}
+
+// Cria card para a melhor vaga
+export function criarCardMelhorMatch(resultado) {
+    const card = document.createElement("article")
+    card.classList.add("card-melhor-vaga")
+
+    card.innerHTML = `
+        <h3 class="match">❤️ Melhor Match!</h3>
+        <h3>${resultado.vaga.empresa}</h3>
+        <p><strong>${resultado.vaga.cargo}</strong></p>
+        <p>💰 Salário: R$ ${resultado.vaga.salario}</p>
+        <p>📍 Modalidade: ${resultado.vaga.modalidade}</p>
+        <p>📊 Compatibilidade: ${resultado.compatibilidade.toFixed(2)}%</p>
+        <p class="classificacao">${resultado.classificacao}!</p>
+    `
+
+    return card
+}
+
+// Mostra o card de melhor resultado
+export function mostrarMelhorResultado(melhorResultado) {
+    const cardMelhorVaga = criarCardMelhorMatch(melhorResultado)
+    document.querySelector("#melhorMatch").appendChild(cardMelhorVaga)
+}
+
+// Mostra a lista de recomendações
+export function mostrarListaRecomendacoes(listaRecomendacoes) {
+    
+    const cardLista = document.createElement("article")
+    cardLista.classList.add("lista-recomendacoes")
+    cardLista.innerHTML = "<h3>Invista nisso para melhorar seus matchs:</h3>"
+    
+    const lista = document.createElement("ul")
+    listaRecomendacoes.forEach((habilidade) => {
+        const item = document.createElement("li")
+        item.textContent = habilidade
+        lista.appendChild(item)
+    })
+    cardLista.appendChild(lista)
+    
+    document.querySelector("#recomendacoes").appendChild(cardLista)
+}
+
+// Limpa as telas de resultado
+export function limparResultados() {
+    document.querySelector("#melhorMatch").innerHTML = ""
+    document.querySelector("#listaVagas").innerHTML = ""
+    document.querySelector("#recomendacoes").innerHTML = ""
 }
