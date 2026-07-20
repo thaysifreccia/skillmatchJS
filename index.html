@@ -15,18 +15,24 @@
             Cadastre suas informações, escolha suas habilidades e descubra quais vagas têm mais compatibilidade com
             você.
         </p>
-        <main>
+    </header>
 
-            <section>
-                <h2>Cadastro do candidato</h2>
-                <form action="" id="formCadastro">
+    <main>
 
+        <section id="cadastro">
+            <h2>Cadastro do candidato</h2>
+            <form action="" id="formCadastro">
+                <div class="campo-form">
                     <label for="nome">Nome: </label>
-                    <input type="text" id="nome" name="nome" required> </br>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
 
+                <div class="campo-form">
                     <label for="dataNascimento">Data de Nascimento: </label>
-                    <input type="date" id="dataNascimento" name="dataNascimento" required> </br>
+                    <input type="date" id="dataNascimento" name="dataNascimento" required>
+                </div>
 
+                <div class="campo-form">
                     <label for="cidade">Cidade: </label>
                     <input list="cidades-sc" id="cidade" name="cidade" placeholder="Digite ou selecione">
 
@@ -40,107 +46,151 @@
                         <option value="Jaraguá do Sul">
                         <option value="Palhoça">
                         <option value="São José">
-                    </datalist> </br>
+                    </datalist>
+                </div>
 
+                <div class="campo-form">
                     <label for="email">E-mail: </label>
-                    <input type="email" id="email" name="email" required> </br>
+                    <input type="email" id="email" name="email" required>
+                </div>
 
+                <div class="campo-form">
                     <label for="telefone">Telefone: </label>
-                    <input type="tel" id="telefone" name="telefone" required> </br>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
 
-                    <label for="area">Área: </label>
-                    <input type="checkbox" id="frontend" name="area" value="Front-End">
-                    <label for="frontend">Front-End</label>
+                <div class="campo-form">
+                    <label>Área:</label>
 
-                    <input type="checkbox" id="backend" name="area" value="Back-End">
-                    <label for="backend">Back-End</label>
+                    <div class="grupo-checkbox">
+                        <label for="frontend">
+                            <input type="checkbox" id="frontend" name="area" value="Front-End">
+                            Front-End
+                        </label>
 
-                    <input type="checkbox" id="fullstack" name="area" value="Full-Stack">
-                    <label for="fullstack">Full-Stack</label>
-                    </br>
+                        <label for="backend">
+                            <input type="checkbox" id="backend" name="area" value="Back-End">
+                            Back-End
+                        </label>
 
+                        <label for="fullstack">
+                            <input type="checkbox" id="fullstack" name="area" value="Full-Stack">
+                            Full-Stack
+                        </label>
+                    </div>
+                </div>
+
+                <div class="campo-form">
                     <label for="experienciaMeses">Tempo de Experiência: </label>
-                    <select name="experienciaMeses" id="experienciaMeses" required>
-                        <option value="">Selecione</option>
-                        <option value="atetresmeses">De 0 a 3 meses</option>
-                        <option value="ateseismeses">De 3 a 6 meses</option>
-                        <option value="atedozemeses">De 6 a 12 meses</option>
-                        <option value="superioradozemeses">Superior a 12 meses</option>
-                    </select>
+                    <input type="number" name="experienciaMeses" id="experienciaMeses" required>
+                </div>
 
-                    </br>
-
+                <div class="campo-form">
                     <label for="modalidadeDesejada">Modalidade Desejada: </label>
                     <select name="modalidadeDesejada" id="modalidadeDesejada">
                         <option value="">Selecione</option>
-                        <option value="remoto">Remoto</option>
-                        <option value="hibrido">Hibrido</option>
-                        <option value="presencial">Presencial</option>
+                        <option value="Remoto">Remoto</option>
+                        <option value="Híbrido">Híbrido</option>
+                        <option value="Presencial">Presencial</option>
                     </select>
+                </div>
 
-                    </br>
-
+                <div class="campo-form">
                     <label for="nivel">Nivel: </label>
                     <select name="nivel" id="nivel">
                         <option value="">Selecione</option>
-                        <option value="junior">Junior</option>
-                        <option value="pleno">Pleno</option>
-                        <option value="senior">Senior</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Pleno">Pleno</option>
+                        <option value="Senior">Senior</option>
                     </select>
-
-                    </br>
-
-                    <label for="habilidades">Habilidades: </label>
-                    <input type="checkbox" id="html" name="habilidades" value="HTML">
-                    <label for="html">HTML</label>
-                    <input type="checkbox" id="css" name="habilidades" value="CSS">
-                    <label for="css">CSS</label>
-                    <input type="checkbox" id="javaScript" name="habilidades" value="JavaScript">
-                    <label for="javaScript">JavaScript</label>
-                    <input type="checkbox" id="git" name="habilidades" value="Git">
-                    <label for="git">Git</label>
-                    <input type="checkbox" id="gitHub" name="habilidades" value="GitHub">
-                    <label for="gitHub">GitHub</label>
-                    <input type="checkbox" id="ingles" name="habilidades" value="Inglês">
-                    <label for="ingles">Inglês</label>
-                    <input type="checkbox" id="kanban" name="habilidades" value="Kanban">
-                    <label for="kanban">Kanban</label>
-
-                    </br>
-
-                    <button type="reset">Limpar</button> <button type="submit">Encontrar meu Match</button>
-                </form>
-            </section>
-
-            <section id="resultado">
-
-                <h2>Resultado do Match</h2>
-
-                <article id="melhorMatch">
-                    <!-- Melhor vaga -->
-                </article>
-
-                <div id="listaVagas">
-                    <!-- Cards das vagas -->
                 </div>
 
-                    <article id="recomendacoes">
-                        <!-- Recomendações de estudo -->
-                    </article>
+                <div class="campo-form">
+                    <div class="grupo-checkbox">
+                        <label>Habilidades:</label>
 
-            </section>
+                        <label for="html">
+                            <input type="checkbox" id="html" name="habilidades" value="HTML">
+                            HTML
+                        </label>
+                        <label for="css">
+                            <input type="checkbox" id="css" name="habilidades" value="CSS">
+                            CSS
+                        </label>
+                        <label for="javaScript">
+                            <input type="checkbox" id="javaScript" name="habilidades" value="JavaScript">
+                            JavaScript
+                        </label>
+                        <label for="git">
+                            <input type="checkbox" id="git" name="habilidades" value="Git">
+                            Git
+                        </label>
+                        <label for="gitHub">
+                            <input type="checkbox" id="gitHub" name="habilidades" value="GitHub">
+                            GitHub
+                        </label>
+                        <label for="ingles">
+                            <input type="checkbox" id="ingles" name="habilidades" value="Inglês">
+                            Inglês
+                        </label>
+                        <label for="kanban">
+                            <input type="checkbox" id="kanban" name="habilidades" value="Kanban">
+                            Kanban
+                        </label>
+                    </div>
+                </div>
 
-        </main>
+                <div class="acoes-form">
+                    <button type="reset">Limpar</button>
+                    <button type="submit">Encontrar meu Match</button>
+                </div>
+            </form>
+        </section>
 
-        <footer>
+        <section id="resultado">
 
-            <p>Projeto desenvolvido para o curso de Desenvolvedor Front-End. Por Thaysi M.Freccia © 2026</p>
+            <h2>Resultado do Match</h2>
 
-        </footer>
+            <article id="melhorMatch">
+                <!-- Melhor vaga -->
+            </article>
 
-        <script src="./assets/scripts/main.js" type="module">
+            <div id="listaVagas" class="lista-vagas">
+                <!-- Cards das vagas -->
+                <!-- <article class="card-vaga">
 
-        </script>
+                        <h3>CodeLab</h3>
+
+                        <p><strong>Desenvolvedor Front-End</strong></p>
+
+                        <p>💰 Salário: R$ 3.500</p>
+
+                        <p>📍 Modalidade: Híbrido</p>
+
+                        <p>📊 Compatibilidade: 67%</p>
+
+                        <p class="classificacao">💘 Rolou química!</p>
+
+                    </article> -->
+            </div>
+
+            <article id="recomendacoes">
+                <!-- Recomendações de estudo -->
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>Projeto desenvolvido para o curso de Desenvolvedor Front-End. Por Thaysi M.Freccia © 2026</p>
+
+    </footer>
+
+    <script src="./assets/scripts/main.js" type="module">
+
+    </script>
 </body>
 
 </html>
