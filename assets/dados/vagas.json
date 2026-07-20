@@ -2,12 +2,9 @@
   {
     "id": 1,
     "empresa": "SCTEC",
-    "cargo": "Estagio Front-End",
-    "requisitos": [
-      "JavaScript",
-      "GitHub",
-      "Kanban"
-    ],
+    "cargo": "Estágio Front-End",
+    "area": "Front-End",
+    "requisitos": ["JavaScript", "GitHub", "Kanban"],
     "salario": 2000,
     "modalidade": "Remoto",
     "experienciaMeses": 0,
@@ -17,11 +14,8 @@
     "id": 2,
     "empresa": "CodeLab",
     "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "JavaScript",
-      "HTML",
-      "Git"
-    ],
+    "area": "Front-End",
+    "requisitos": ["JavaScript", "HTML", "Git"],
     "salario": 3500,
     "modalidade": "Híbrido",
     "experienciaMeses": 12,
@@ -30,12 +24,9 @@
   {
     "id": 3,
     "empresa": "WebSolutions",
-    "cargo": "Estagio Front-End",
-    "requisitos": [
-      "JavaScript",
-      "CSS",
-      "Inglês"
-    ],
+    "cargo": "Estágio Front-End",
+    "area": "Front-End",
+    "requisitos": ["JavaScript", "CSS", "Inglês"],
     "salario": 5000,
     "modalidade": "Presencial",
     "experienciaMeses": 6,
@@ -45,12 +36,8 @@
     "id": 4,
     "empresa": "PixelTech",
     "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Git"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git"],
     "salario": 3200,
     "modalidade": "Remoto",
     "experienciaMeses": 6,
@@ -60,12 +47,8 @@
     "id": 5,
     "empresa": "BlueWave",
     "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "GitHub",
-      "Kanban"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "CSS", "GitHub", "Kanban"],
     "salario": 4200,
     "modalidade": "Híbrido",
     "experienciaMeses": 18,
@@ -75,12 +58,8 @@
     "id": 6,
     "empresa": "NovaCode",
     "cargo": "Front-End Developer",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Inglês"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Inglês"],
     "salario": 7800,
     "modalidade": "Remoto",
     "experienciaMeses": 48,
@@ -90,11 +69,8 @@
     "id": 7,
     "empresa": "DevFusion",
     "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "JavaScript",
-      "Git",
-      "GitHub"
-    ],
+    "area": "Front-End",
+    "requisitos": ["JavaScript", "Git", "GitHub"],
     "salario": 3800,
     "modalidade": "Presencial",
     "experienciaMeses": 12,
@@ -104,12 +80,8 @@
     "id": 8,
     "empresa": "SkySoft",
     "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "Kanban",
-      "Git"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "CSS", "Kanban", "Git"],
     "salario": 3100,
     "modalidade": "Híbrido",
     "experienciaMeses": 8,
@@ -119,12 +91,8 @@
     "id": 9,
     "empresa": "BrightApps",
     "cargo": "Front-End Pleno",
-    "requisitos": [
-      "HTML",
-      "JavaScript",
-      "GitHub",
-      "Inglês"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "JavaScript", "GitHub", "Inglês"],
     "salario": 4800,
     "modalidade": "Remoto",
     "experienciaMeses": 24,
@@ -134,13 +102,8 @@
     "id": 10,
     "empresa": "NextVision",
     "cargo": "Front-End Senior",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Git",
-      "GitHub"
-    ],
+    "area": "Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "GitHub"],
     "salario": 9200,
     "modalidade": "Presencial",
     "experienciaMeses": 60,
@@ -148,151 +111,222 @@
   },
   {
     "id": 11,
-    "empresa": "CloudWare",
-    "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "CSS",
-      "JavaScript",
-      "Kanban"
-    ],
+    "empresa": "DataForge",
+    "cargo": "Desenvolvedor Back-End",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "GitHub"],
     "salario": 3600,
     "modalidade": "Remoto",
-    "experienciaMeses": 10,
+    "experienciaMeses": 12,
     "nivel": "Junior"
   },
   {
     "id": 12,
-    "empresa": "Infinity Systems",
-    "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "Git",
-      "GitHub",
-      "Inglês"
-    ],
-    "salario": 5400,
+    "empresa": "ServerCore",
+    "cargo": "Back-End Developer",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "Kanban"],
+    "salario": 4700,
     "modalidade": "Híbrido",
     "experienciaMeses": 24,
     "nivel": "Pleno"
   },
   {
     "id": 13,
-    "empresa": "VisionCode",
-    "cargo": "Front-End Engineer",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Kanban"
-    ],
-    "salario": 8700,
+    "empresa": "ByteStack",
+    "cargo": "Back-End Engineer",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "GitHub", "Inglês"],
+    "salario": 8500,
     "modalidade": "Remoto",
     "experienciaMeses": 48,
     "nivel": "Senior"
   },
   {
     "id": 14,
-    "empresa": "TechSpark",
-    "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "Git"
-    ],
-    "salario": 3300,
+    "empresa": "API Labs",
+    "cargo": "Desenvolvedor Back-End",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "Inglês"],
+    "salario": 4000,
     "modalidade": "Presencial",
-    "experienciaMeses": 6,
-    "nivel": "Junior"
+    "experienciaMeses": 18,
+    "nivel": "Pleno"
   },
   {
     "id": 15,
-    "empresa": "DigitalCore",
-    "cargo": "Front-End Pleno",
-    "requisitos": [
-      "JavaScript",
-      "GitHub",
-      "Kanban",
-      "Inglês"
-    ],
+    "empresa": "CloudNode",
+    "cargo": "Back-End Developer",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "GitHub", "Kanban"],
+    "salario": 3900,
+    "modalidade": "Híbrido",
+    "experienciaMeses": 14,
+    "nivel": "Junior"
+  },
+  {
+    "id": 16,
+    "empresa": "LogicWare",
+    "cargo": "Back-End Specialist",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "GitHub", "Inglês"],
+    "salario": 9100,
+    "modalidade": "Remoto",
+    "experienciaMeses": 60,
+    "nivel": "Senior"
+  },
+  {
+    "id": 17,
+    "empresa": "NetBase",
+    "cargo": "Desenvolvedor Back-End",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Kanban", "Git"],
+    "salario": 3500,
+    "modalidade": "Presencial",
+    "experienciaMeses": 10,
+    "nivel": "Junior"
+  },
+  {
+    "id": 18,
+    "empresa": "CoreSystems",
+    "cargo": "Back-End Pleno",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "GitHub", "Inglês"],
     "salario": 5200,
     "modalidade": "Remoto",
     "experienciaMeses": 30,
     "nivel": "Pleno"
   },
   {
-    "id": 16,
-    "empresa": "AlphaWeb",
-    "cargo": "Front-End Senior",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Git",
-      "Inglês"
-    ],
+    "id": 19,
+    "empresa": "QuantumAPI",
+    "cargo": "Back-End Senior",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "GitHub", "Kanban"],
     "salario": 9800,
     "modalidade": "Híbrido",
     "experienciaMeses": 72,
     "nivel": "Senior"
   },
   {
-    "id": 17,
-    "empresa": "SoftBridge",
-    "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "CSS",
-      "JavaScript",
-      "GitHub"
-    ],
-    "salario": 3400,
+    "id": 20,
+    "empresa": "NodeBridge",
+    "cargo": "Desenvolvedor Back-End",
+    "area": "Back-End",
+    "requisitos": ["JavaScript", "Git", "Inglês"],
+    "salario": 4300,
     "modalidade": "Presencial",
+    "experienciaMeses": 20,
+    "nivel": "Pleno"
+  },
+  {
+    "id": 21,
+    "empresa": "FusionApps",
+    "cargo": "Desenvolvedor Full-Stack",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git"],
+    "salario": 4200,
+    "modalidade": "Remoto",
     "experienciaMeses": 12,
     "nivel": "Junior"
   },
   {
-    "id": 18,
-    "empresa": "RocketDev",
-    "cargo": "Front-End Developer",
-    "requisitos": [
-      "HTML",
-      "JavaScript",
-      "Git",
-      "Kanban"
-    ],
+    "id": 22,
+    "empresa": "WebCore",
+    "cargo": "Full-Stack Developer",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "GitHub"],
     "salario": 5600,
-    "modalidade": "Remoto",
+    "modalidade": "Híbrido",
     "experienciaMeses": 24,
     "nivel": "Pleno"
   },
   {
-    "id": 19,
-    "empresa": "PrimeStack",
-    "cargo": "Front-End Specialist",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "GitHub",
-      "Inglês"
-    ],
-    "salario": 10500,
+    "id": 23,
+    "empresa": "StackVision",
+    "cargo": "Full-Stack Engineer",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Inglês"],
+    "salario": 9300,
+    "modalidade": "Remoto",
+    "experienciaMeses": 48,
+    "nivel": "Senior"
+  },
+  {
+    "id": 24,
+    "empresa": "DigitalFactory",
+    "cargo": "Desenvolvedor Full-Stack",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Kanban"],
+    "salario": 4700,
+    "modalidade": "Presencial",
+    "experienciaMeses": 18,
+    "nivel": "Pleno"
+  },
+  {
+    "id": 25,
+    "empresa": "TechFlow",
+    "cargo": "Full-Stack Developer",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "GitHub"],
+    "salario": 3900,
+    "modalidade": "Híbrido",
+    "experienciaMeses": 10,
+    "nivel": "Junior"
+  },
+  {
+    "id": 26,
+    "empresa": "InfinityStack",
+    "cargo": "Full-Stack Specialist",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Inglês", "GitHub"],
+    "salario": 10200,
+    "modalidade": "Remoto",
+    "experienciaMeses": 60,
+    "nivel": "Senior"
+  },
+  {
+    "id": 27,
+    "empresa": "CodeBridge",
+    "cargo": "Desenvolvedor Full-Stack",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git"],
+    "salario": 3600,
+    "modalidade": "Presencial",
+    "experienciaMeses": 8,
+    "nivel": "Junior"
+  },
+  {
+    "id": 28,
+    "empresa": "SmartStack",
+    "cargo": "Full-Stack Pleno",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "GitHub", "Kanban"],
+    "salario": 6100,
+    "modalidade": "Remoto",
+    "experienciaMeses": 30,
+    "nivel": "Pleno"
+  },
+  {
+    "id": 29,
+    "empresa": "PrimeFusion",
+    "cargo": "Full-Stack Senior",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "Inglês"],
+    "salario": 11000,
     "modalidade": "Híbrido",
     "experienciaMeses": 84,
     "nivel": "Senior"
   },
   {
-    "id": 20,
-    "empresa": "FutureByte",
-    "cargo": "Desenvolvedor Front-End",
-    "requisitos": [
-      "HTML",
-      "CSS",
-      "Git",
-      "Kanban"
-    ],
-    "salario": 3900,
+    "id": 30,
+    "empresa": "DevOrbit",
+    "cargo": "Desenvolvedor Full-Stack",
+    "area": "Full-Stack",
+    "requisitos": ["HTML", "CSS", "JavaScript", "Kanban"],
+    "salario": 4500,
     "modalidade": "Presencial",
-    "experienciaMeses": 18,
+    "experienciaMeses": 20,
     "nivel": "Pleno"
   }
 ]
