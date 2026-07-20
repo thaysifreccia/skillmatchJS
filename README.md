@@ -1,120 +1,161 @@
-# SkillMatch JS
+# ❤️ De Match com Vagas DEVs em Santa Catarina
 
-## Sobre o projeto
+## 📖 Sobre o projeto
 
-O SkillMatch JS é um simulador de compatibilidade entre candidatos e vagas Front-End desenvolvido em JavaScript.
+O **De Match com Vagas DEVs em Santa Catarina** é uma aplicação web desenvolvida em JavaScript que simula a compatibilidade entre um candidato e vagas da área de desenvolvimento.
 
-O sistema compara as habilidades do candidato com os requisitos das vagas e apresenta:
+Após preencher o formulário com seus dados, habilidades e preferências, o sistema compara o perfil do candidato com vagas fictícias e apresenta o percentual de compatibilidade de cada uma, destacando a vaga que mais combina com o perfil informado.
+
+O projeto foi desenvolvido como atividade avaliativa da disciplina de JavaScript do curso de Desenvolvedor Front-End.
+
+---
+
+## ✨ Funcionalidades
+
+- Cadastro do perfil do candidato;
+- Salvamento automático dos dados utilizando **Local Storage**;
+- Recuperação do último perfil salvo ao recarregar a página;
+- Cálculo da compatibilidade entre candidato e vagas;
+- Exibição de todas as vagas compatíveis;
+- Destaque para a vaga com maior compatibilidade ("Melhor Match");
+- Classificação da compatibilidade entre candidato e vaga;
+- Recomendação de habilidades para estudo;
+- Interface construída dinamicamente com JavaScript.
+
+---
+
+## 🧠 Como funciona
+
+O sistema utiliza as informações passadas pelo candidato para comparar seu perfil com os requisitos de cada vaga.
+
+Durante essa análise são considerados:
+
+- habilidades técnicas;
+- modalidade de trabalho desejada;
+- experiência profissional;
+- nível da vaga.
+
+Ao final da análise o sistema apresenta:
 
 - percentual de compatibilidade;
-- habilidades encontradas;
-- habilidades faltantes;
-- classificação da compatibilidade;
-- melhor vaga encontrada;
-- recomendação de estudos.
+- classificação da vaga;
+- melhor oportunidade encontrada;
+- recomendações de estudo com base nas habilidades faltantes.
 
-Este projeto foi desenvolvido como mini-projeto avaliativo da disciplina de JavaScript.
+---
 
+## 🛠️ Tecnologias utilizadas
 
-## Objetivo
+- HTML5
+- CSS3 (Flexbox)
+- JavaScript (ES6 Modules)
+- Local Storage
+- Git
+- GitHub
 
-Praticar os conceitos fundamentais de JavaScript estudados no módulo:
+---
 
-- lógica de programação;
-- arrays;
-- objetos;
-- funções;
-- métodos de array;
-- Programação Orientada a Objetos;
-- classes;
-- herança;
-- uso do this;
-- operadores;
-- condicionais;
-- GitHub;
-- Kanban.
+## 📂 Estrutura do projeto
 
-## Funcionalidades
-
-### Perfil do candidato
-O sistema possui um objeto representando um candidato Front-End contendo:
-- nome;
-- cidade;
-- email;
-- habilidades;
-- experiência;
-- modalidade desejada.
-
-### Análise de vagas
-O projeto compara o perfil do candidato com vagas fictícias de Front-End.
-
-### Compatibilidade
-O sistema calcula:
-- habilidades compatíveis;
-- habilidades faltantes;
-- percentual de compatibilidade.
-
-### Classificação
-As vagas são classificadas como:
-- Alta compatibilidade;
-- Média compatibilidade;
-- Baixa compatibilidade.
-
-### Melhor vaga
-O sistema identifica automaticamente a vaga mais compatível com o candidato.
-
-### Recomendação de estudos
-O projeto recomenda conteúdos para estudo com base nas habilidades faltantes.
-
-
-## Estrutura do projeto
-
-```txt
+```text
 skillmatch-js/
 │
 ├── index.html
-├── skillmatch.js
+│
+├── assets/
+│   ├── styles/
+│   │   └── style.css
+│   │
+│   ├── scripts/
+│   │   ├── main.js
+│   │   ├── motor.js
+│   │   ├── ui.js
+│   │   └── storage.js
+│   │
+│   └── dados/
+│       └── vagas.json
+│
 └── README.md
 ```
-## Como executar o projeto
 
-1. Abra o projeto no VS Code.
-2. Instale a extensão **Live Server**.
-3. Clique com o botão direito no arquivo HTML.
-4. Selecione a opção **Open with Live Server**.
-5. O projeto será aberto automaticamente no navegador.
+> *(Ajuste a estrutura caso seus arquivos estejam organizados de forma diferente.)*
 
-## Extensões necessárias
+---
 
-- Live Server
+## ▶️ Como executar
 
-## Tecnologias utilizadas
+1. Clone este repositório.
 
-- JavaScript
-- VS Code
-- GitHub
+2. Abra o projeto no Visual Studio Code.
 
-## Organização do projeto
+3. Instale a extensão **Live Server**.
 
-O desenvolvimento foi organizado utilizando Kanban com as seguintes colunas:
+4. Abra o arquivo `index.html`.
+
+5. Clique em **Open with Live Server**.
+
+---
+
+## 📚 Conceitos praticados
+
+Durante o desenvolvimento foram utilizados conceitos como:
+
+- variáveis e constantes;
+- funções;
+- objetos;
+- arrays;
+- métodos de array (`map`, `filter`, `reduce`, `forEach`);
+- Programação Orientada a Objetos;
+- classes;
+- herança;
+- módulos ES6 (`import` e `export`);
+- manipulação do DOM;
+- eventos;
+- template literals;
+- Local Storage;
+- Flexbox;
+- organização em módulos.
+
+---
+
+## 📋 Organização do projeto
+
+O desenvolvimento foi planejado utilizando a metodologia **Kanban**, dividindo as tarefas nas seguintes etapas:
 
 - Backlog
 - A Fazer
-- Em andamento
+- Em Desenvolvimento
 - Concluído
 
-## Como a internet funciona
+Acesse o [Quadro Kanban](https://trello.com/b/chgreRQs/projeto-skillmatchjs) do projeto!
 
-Na arquitetura cliente-servidor:
-- o cliente realiza uma solicitação;
-- o servidor processa os dados;
-- o servidor retorna uma resposta.
+---
 
-Neste projeto, as vagas são simuladas localmente utilizando JavaScript.
+## 🌐 Funcionamento da aplicação
 
-## Melhorias futuras
+O projeto é executado inteiramente no navegador.
 
-- adicionar interface gráfica;
-- adicionar classe para representar os resultados das analises;
-- extender o projeto para lidar com multiplos candidatos;
+Os dados do candidato são armazenados no **Local Storage**, permitindo que as informações permaneçam disponíveis mesmo após atualizar a página.
 
+Todas as vagas são simuladas localmente utilizando objetos JavaScript, sem necessidade de banco de dados ou servidor.
+
+---
+
+## 🚀 Melhorias futuras
+
+- filtros de vagas por cidade;
+- busca por empresa;
+- ordenação por compatibilidade;
+- barra visual de compatibilidade;
+- animações na interface;
+- modo escuro;
+- consumo de uma API de vagas reais;
+- cadastro de múltiplos candidatos.
+
+---
+
+## 👩‍💻 Autora
+
+**Thaysi Medeiros Freccia**
+
+Projeto desenvolvido para fins de estudo no curso de Desenvolvedor Front-End.
