@@ -1,5 +1,5 @@
-import { Vaga, VagaFrontEnd, calcularClassificacao, calcularCompatibilidade, calcularHabilidadesEncontradas, calcularHabilidadesFaltantes, listaResultado, encontrarMelhorVaga, fazerRecomendacaoDeEstudos } from "./motor.js"
-import { obterPerfilCandidato, preencherFormulario, configurarFormulario } from "./ui.js"
+import { VagaFrontEnd, analisarCandidato, encontrarMelhorVaga, fazerRecomendacaoDeEstudos } from "./motor.js"
+import { preencherFormulario, configurarFormulario, mostrarMelhorResultado, mostrarListaRecomendacoes, mostrarResultados, limparResultados } from "./ui.js"
 import { carregarVagas, salvarCandidato, carregarCandidato } from "./dados.js"
 
 
@@ -11,6 +11,7 @@ async function executarAnalise(perfil) {
             item.id,
             item.empresa,
             item.cargo,
+            item.area,
             item.requisitos,
             item.salario,
             item.modalidade,
@@ -19,40 +20,20 @@ async function executarAnalise(perfil) {
         )
     })
 
-    analisarCandidato(perfil, vagas)
-}
-
-
-
-function analisarCandidato(perfilCandidato, listaVagas) {
-    console.log("Perfil do Candidato: ", perfilCandidato)
-    // Inicia analise das vagas
-    console.log("\nAnalise das vagas:\n\n")
-    let resultados = listaVagas.map((vaga) => {
-        // Calcula resultados da vaga
-        let compat = calcularCompatibilidade(perfilCandidato, vaga)
-        let clasCompat = calcularClassificacao(compat)
-        let habEncontradas = calcularHabilidadesEncontradas(perfilCandidato, vaga)
-        let habFaltantes = calcularHabilidadesFaltantes(perfilCandidato, vaga)
-
-        // Exibe resultados
-        listaResultado(vaga, compat, habEncontradas, habFaltantes, clasCompat)
-
-        // Agrega a vaga e seus resultados em um objeto
-        return {
-            vaga,
-            compatibilidade: compat,
-            classificacao: clasCompat,
-            habilidadesEncontradas: habEncontradas,
-            habilidadesFaltantes: habFaltantes
-        }
-    })
+    const resultados = analisarCandidato(perfil, vagas)
+    if (resultados.length === 0) {
+        alert("Nenhum match encontrado :(")
+        return
+    }
+    mostrarResultados(resultados)
 
     // Encontra melhor vaga
-    encontrarMelhorVaga(resultados)
+    const melhorVaga = encontrarMelhorVaga(resultados)
+    mostrarMelhorResultado(melhorVaga)
 
     // Faz recomendação de estudos
-    fazerRecomendacaoDeEstudos(resultados)
+    const recomendacoes = fazerRecomendacaoDeEstudos(resultados)
+    mostrarListaRecomendacoes(recomendacoes)
 }
 
 // Execução
@@ -66,5 +47,6 @@ if (perfilSalvo != null) {
 // Configura evento do formulario
 configurarFormulario((perfil) => {
     salvarCandidato(perfil)
+    limparResultados()
     executarAnalise(perfil)
 })
