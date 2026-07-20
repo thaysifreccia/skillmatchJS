@@ -2,10 +2,11 @@
 
 // Classe que representa uma vaga
 export class Vaga {
-    constructor(id, empresa, cargo, requisitos, salario, modalidade, experienciaMeses) {
+    constructor(id, empresa, cargo, area, requisitos, salario, modalidade, experienciaMeses) {
         this.id = id
         this.empresa = empresa
         this.cargo = cargo
+        this.area = area
         this.requisitos = requisitos
         this.salario = salario
         this.modalidade = modalidade
@@ -17,6 +18,7 @@ export class Vaga {
         console.log(`Id: ${this.id}`)
         console.log(`Empresa: ${this.empresa}`)
         console.log(`Cargo: ${this.cargo}`)
+        console.log(`Area: ${this.area}`)
         console.log(`Requisitos: ${this.requisitos.join(", ")}`)
         console.log(`Salário: ${this.salario}`)
         console.log(`Modalidade: ${this.modalidade}`)
@@ -27,8 +29,8 @@ export class Vaga {
 // Classe representando uma vaga de front-end
 // Herda da classe Vaga e acrescenta o nivel
 export class VagaFrontEnd extends Vaga {
-    constructor(id, empresa, cargo, requisitos, salario, modalidade, experienciaMeses, nivel) {
-        super(id, empresa, cargo, requisitos, salario, modalidade, experienciaMeses)
+    constructor(id, empresa, cargo, area, requisitos, salario, modalidade, experienciaMeses, nivel) {
+        super(id, empresa, cargo, area, requisitos, salario, modalidade, experienciaMeses)
         this.nivel = nivel
     }
 
@@ -62,13 +64,16 @@ export function calcularCompatibilidade(candidato, vaga) {
 
 // Retorna a classificação com base na compatibilidade
 export function calcularClassificacao(compatibilidade) {
-    if (compatibilidade >= 80) {
-        return "Alta compatibilidade"
-    }
-    else if (compatibilidade >= 50 && compatibilidade <= 79)
-        return "Média compatibilidade"
-    else {
-        return "Baixa compatibilidade"
+    if (compatibilidade >= 90) {
+        return "💘 Foi match! Essa vaga parece feita para você!"
+    } else if (compatibilidade >= 70) {
+        return "❤️ Rolou química! Vale muito a pena tentar essa vaga."
+    } else if (compatibilidade >= 50) {
+        return "😊 Tem potencial! Falta só desenvolver algumas habilidades."
+    } else if (compatibilidade >= 30) {
+        return "🤝 É um começo! Um pouco mais de estudo e você chega lá."
+    } else {
+        return "💔 Ainda não foi dessa vez... mas não desista!"
     }
 }
 
@@ -90,6 +95,50 @@ export function listaResultado(vaga, compatibilidade, habilidadesEncontrada, hab
     console.log(" -------------------------- ")
 }
 
+// Realiza a analise de um candidato
+export function analisarCandidato(perfilCandidato, listaVagas) {
+    console.log("Perfil do Candidato: ", perfilCandidato)
+    // Inicia analise das vagas
+    console.log("\nAnalise das vagas:\n\n")
+    let resultados = listaVagas.map((vaga) => {
+        // Calcula resultados da vaga
+        let compat = calcularCompatibilidade(perfilCandidato, vaga)
+        let clasCompat = calcularClassificacao(compat)
+        let habEncontradas = calcularHabilidadesEncontradas(perfilCandidato, vaga)
+        let habFaltantes = calcularHabilidadesFaltantes(perfilCandidato, vaga)
+
+        // Exibe resultados
+        listaResultado(vaga, compat, habEncontradas, habFaltantes, clasCompat)
+
+        // Agrega a vaga e seus resultados em um objeto
+        return {
+            vaga,
+            compatibilidade: compat,
+            classificacao: clasCompat,
+            habilidadesEncontradas: habEncontradas,
+            habilidadesFaltantes: habFaltantes
+        }
+    })
+
+    // Filtrando por area
+    let resultadosFiltrados = resultados.filter((res) => {
+        return perfilCandidato.area.includes(res.vaga.area)
+    })
+
+    // Filtrando por nivel
+    resultadosFiltrados = resultadosFiltrados.filter((res) => {
+        return perfilCandidato.nivel === res.vaga.nivel
+    })
+
+    // Filtra por tempo de experiência
+    resultadosFiltrados = resultadosFiltrados.filter((res) => {
+        return perfilCandidato.experienciaMeses >= res.vaga.experienciaMeses
+    })
+
+    return resultadosFiltrados
+}
+
+
 // Listar a melhor vaga encontrada no console com base nos resultados
 export function encontrarMelhorVaga(resultados) {
     const melhorResultado = resultados.reduce((melhor, atual) => {
@@ -101,6 +150,8 @@ export function encontrarMelhorVaga(resultados) {
     }, resultados[0])
 
     console.log(`Melhor vaga encontrada: ${melhorResultado.vaga.empresa}`)
+
+    return melhorResultado
 }
 
 
@@ -121,4 +172,6 @@ export function fazerRecomendacaoDeEstudos(resultados) {
     } else {
         console.log(`Foque em estudar: ${listaRecomendacoes.join(", ")}`)
     }
+
+    return listaRecomendacoes
 }
