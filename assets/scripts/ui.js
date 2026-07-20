@@ -21,7 +21,7 @@ export function obterPerfilCandidato() {
     }
 
     if (!perfilCandidato.telefone.match("^[0-9]+$")) {
-        throw new Error("Telefone invalido, deve conter apenas numeros")
+        throw new Error("Telefone inválido, deve conter apenas numeros!")
     }
 
     return perfilCandidato
@@ -125,7 +125,7 @@ export function mostrarListaRecomendacoes(listaRecomendacoes) {
     
     const cardLista = document.createElement("article")
     cardLista.classList.add("lista-recomendacoes")
-    cardLista.innerHTML = "<h3>Invista nisso para melhorar seus matchs:</h3>"
+    cardLista.innerHTML = "<h3>Invista nisso para melhorar seus matches:</h3>"
     
     const lista = document.createElement("ul")
     listaRecomendacoes.forEach((habilidade) => {
